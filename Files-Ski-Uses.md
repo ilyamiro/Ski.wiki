@@ -5,6 +5,7 @@ Ski follows the XDG base directories. The paths below use the defaults: `~/.conf
 | Path | Contents |
 | --- | --- |
 | `~/.config/ski/settings.json` | Every option of the Settings window, keybindings, plugin switches. See [[Settings]]. |
+| `~/.config/ski/managed.json` | Settings fixed from outside, such as by the home-manager module, which win over `settings.json`. Ski only reads it. See [Settings managed by home-manager](Settings#settings-managed-by-home-manager). |
 | `~/.config/ski/pins.json` | Pinned folders and files |
 | `~/.config/ski/servers.json` | Servers kept in the sidebar, and recent server addresses. No passwords. |
 | `~/.config/ski/open_with.json` | "Always for this file" choices: file path → application |

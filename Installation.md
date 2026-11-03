@@ -1,4 +1,4 @@
-Ski runs on x86_64 Linux and, when compiled from source, on other architectures. There are five ways to install it. Pick one.
+Ski runs on x86_64 Linux and, when compiled from source, on other architectures. There are six ways to install it. Pick one.
 
 | Method | Needs | Updates |
 | --- | --- | --- |
@@ -7,6 +7,7 @@ Ski runs on x86_64 Linux and, when compiled from source, on other architectures.
 | [Cargo](#cargo) | Rust 1.85 or newer, graphics libraries | Run `cargo install` again |
 | [Nix](#nix) | Nix | `git pull` and rebuild |
 | [NixOS module](#nixos-module) | NixOS | `git pull` and `nixos-rebuild switch` |
+| [home-manager module](#home-manager-module) | home-manager, on NixOS or any distribution | `git pull` and `home-manager switch` |
 
 ## Prebuilt packages
 
@@ -128,6 +129,59 @@ To update, run `git pull` in the checkout and rebuild.
 | `programs.ski.package` | the release binary | The package to install. Set it to `pkgs.callPackage /path/to/Ski { fromSource = true; }` to compile. |
 
 Log out and in after `nixos-rebuild switch`. [[Desktop Integration]] lists what the module changes and what browsers need.
+
+## home-manager module
+
+`nix/home-manager.nix` installs Ski for one user and keeps its settings and themes in the home-manager configuration.
+
+```nix
+{
+  imports = [ /path/to/Ski/nix/home-manager.nix ];
+
+  programs.ski = {
+    enable = true;
+    settings = {
+      theme = "system";
+      icon_style = "System";
+      scroll_speed = 1.5;
+      view_mode = "Grid";
+      show_hidden = true;
+      terminal = "kitty --directory {}";
+      plugins = { git = true; duplicates = false; };
+      keybinds = { new_tab = [ "Ctrl+T" ]; };
+    };
+    themes.paper = {
+      name = "Paper"; light = true;
+      base = "#fbf8f1"; mantle = "#f2ede3"; crust = "#e9e3d6";
+      text = "#2b2620"; subtext0 = "#5a5248"; subtext1 = "#7d7468";
+      surface0 = "#f5f1e8"; surface1 = "#e7e0d2"; surface2 = "#dbd3c3";
+      accent = "#b5651d";
+    };
+  };
+}
+```
+
+| Option | Default | Meaning |
+| --- | --- | --- |
+| `programs.ski.enable` | `false` | Install Ski for this user. |
+| `programs.ski.settings` | `{ }` | Any keys of `settings.json`, as listed in [[Settings]]. Written to `~/.config/ski/managed.json`. |
+| `programs.ski.themes` | `{ }` | Custom themes by id, each in the [theme file](Themes-and-Appearance#theme-file) format. `themes.paper` becomes `~/.local/state/ski/themes/paper.json` and is selected with `settings.theme = "custom:paper"`. |
+| `programs.ski.defaultFileManager` | `false` | Open folders with Ski (`inode/directory`). Turns on home-manager's `xdg.mimeApps`, which then owns `~/.config/mimeapps.list`. |
+| `programs.ski.filePicker` | `false` | Use Ski as the xdg-desktop-portal file dialog through home-manager's `xdg.portal`. |
+| `programs.ski.package` | the release binary | The package to install. Set it to `pkgs.callPackage /path/to/Ski { fromSource = true; }` to compile. |
+
+### How managed settings work
+
+Ski keeps writing its own `~/.config/ski/settings.json`, so home-manager does not take that file over. It writes `managed.json` next to it instead, and Ski lays `managed.json` over `settings.json` every time it reads its settings:
+
+- A key set in `programs.ski.settings` always wins. Changing that setting in the Settings window lasts only until Ski reads its settings again, which is at once, so treat those settings as locked.
+- A key left out stays yours to change in the Settings window.
+- Maps merge key by key: `plugins = { git = false; }` turns off Git and leaves the other plugins as they are; `keybinds` works the same way.
+- After `home-manager switch`, open Ski windows take up the new settings at once.
+
+Leave out what you change from the window all the time, such as `view_mode`, `sort_by` and `show_hidden`, unless you want them fixed.
+
+On NixOS, "Show in folder" from browsers (`org.freedesktop.FileManager1`) needs Ski's D-Bus service on the session bus. The [NixOS module](#nixos-module) provides it. Both modules can be used together: the NixOS one for the system integration, the home-manager one for the settings.
 
 ## Application menu
 

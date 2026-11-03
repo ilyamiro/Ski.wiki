@@ -66,6 +66,8 @@ With Settings → Files & View → Thumbnails on (default), these files show a p
 | Comics | CBZ, CBT (first page) | nothing |
 | Comics | CBR, CB7 (first page) | `7z` |
 
+The listing shows at once, with type icons, and each thumbnail replaces its icon as soon as it is made. Thumbnails of the files on screen are made first, then those of the next two screens below and the one above, so scrolling usually finds them ready; the rest of the folder follows. They are made on several threads, one fewer than the processor has cores (at least two, at most six), at low priority, so the window stays responsive.
+
 Thumbnails are kept on disk, in `~/.cache/ski/thumbs/` and in the shared `~/.cache/thumbnails/` that other file managers also read, so a folder opened again, or opened in a file dialog, does not render them again. They are made at 128, 256 or 512 pixels, following the icon size.
 
 Thumbnails of files on servers are off by default, because they read each file over the network. Settings → Files & View → Previews on servers turns them on.

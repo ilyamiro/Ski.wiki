@@ -6,7 +6,7 @@ A theme is a set of 14 colors. Settings → Appearance → Theme shows the main 
 
 | Theme | Colors |
 | --- | --- |
-| System (`system`, default) | The colors of the Serpantinum desktop, read from `~/.local/state/serpantinum/qs_colors.json` or `~/.config/serpantinum/qs_colors.json`. Without that file: the Dark palette. |
+| System (`system`, default) | With the Serpantinum desktop: its colors, read from `~/.local/state/serpantinum/qs_colors.json` or `~/.config/serpantinum/qs_colors.json`. Without Serpantinum: the desktop's light or dark preference and its accent color, as GNOME, KDE and other desktops publish them through xdg-desktop-portal, applied to the Light or Dark palette. Switching between light and dark on the desktop recolors Ski at once. With neither: the Dark palette. |
 | A built-in theme | Fixed colors, from `assets/themes/<id>.json`, compiled into Ski |
 | A custom theme (`custom:<id>`) | Your own colors, from `~/.local/state/ski/themes/<id>.json` |
 
@@ -68,7 +68,16 @@ Settings → Appearance → Accent color replaces the theme's accent. Theme defa
 
 ## Icon style
 
-Settings → Appearance → Icon style decides how folders, file icons and glyphs are drawn: Classic (default), Halloween, Winter, Pixel, Sketch, Glossy, Clay, Origami. Show all icons opens a gallery of every icon in the current style.
+Settings → Appearance → Icon style decides how folders, file icons and glyphs are drawn: System, Classic (default), Halloween, Winter, Pixel, Sketch, Glossy, Clay, Origami. Show all icons opens a gallery of every icon in the current style.
+
+### System icons
+
+The System style takes file and folder icons from the icon theme installed on the desktop (Adwaita, Papirus, Breeze and others), the way GNOME Files does:
+
+- The theme is the one GNOME is set to (`org.gnome.desktop.interface icon-theme`, read through xdg-desktop-portal). Without that, Ski reads `gtk-icon-theme-name` from `~/.config/gtk-4.0/settings.ini` or `~/.config/gtk-3.0/settings.ini`, then `Theme` under `[Icons]` in `~/.config/kdeglobals`, then uses Adwaita if it is installed.
+- Each file gets the icon of its MIME type from the shared-mime-info database, such as `image-png`, then the type's generic icon, such as `image-x-generic`. Themes inherit from each other and from `hicolor` as the icon theme specification describes.
+- Special folders (Home, Desktop, Documents, Downloads, Music, Pictures, Videos, Templates, Public) get the theme's folder icons for them.
+- A folder with a glyph or picture of your own keeps it. An icon the theme does not have is drawn in the Classic style. The buttons and menus of the window keep Ski's own glyphs.
 
 ## Transparency
 
@@ -79,8 +88,10 @@ Settings → Appearance → Opacity sets how opaque the window is, from 1 to 100
 | Setting | Options |
 | --- | --- |
 | Size | Compact (85%), Default (100%), Large (115%), Larger (130%). Scales the whole interface, text included. |
-| Corners | Square, Soft, Default, Round. The radius of corners of cards, buttons and dialogs. |
+| Corners | Square, Soft, Default, Round. The radius of corners of cards, buttons and dialogs, and of the window. |
 | Animations | Off disables transitions and motion. |
+
+Ski's window has no title bar of its own, so on desktops that do not round windows themselves (GNOME, KDE and most others) Ski rounds its own corners. On Hyprland, which rounds every window, and while the window is maximized or fullscreen, the corners are square.
 
 ## Font
 
