@@ -1,4 +1,4 @@
-The sidebar is the list of places on the left of the window. Dividers split it into sections.
+The sidebar lists places on the left of the window, in sections.
 
 | Section | Entries |
 | --- | --- |
@@ -26,7 +26,7 @@ Clicking a place opens it. Middle-clicking a folder place opens it in a new tab.
 
 ## Pins
 
-A pin is a folder or file added to the sidebar by the user. Pins have a section of their own below the user folders.
+A pin is a folder or file you add to the sidebar. Pins have a section of their own below the user folders.
 
 | To | Action |
 | --- | --- |

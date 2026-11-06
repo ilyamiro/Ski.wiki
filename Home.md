@@ -1,4 +1,4 @@
-Ski is a file manager for Linux, written in Rust. It runs on Wayland and X11, opens folders on servers (SMB, SFTP, FTP, WebDAV, AFP, NFS), and can serve as the system's open and save dialog.
+Ski is a file manager for Linux, written in Rust.
 
 ![Ski showing the Pictures folder as a grid of thumbnails](images/main-window.png)
 

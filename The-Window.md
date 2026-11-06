@@ -39,7 +39,7 @@ Plugins can show a status in the bottom right corner. The [[Git]] plugin shows t
 
 ## Toasts
 
-A toast is a message that appears at the bottom of the window for a few seconds after an action, for example "Moved 3 items to trash". Toasts of actions that can be undone have an Undo button. Toasts of a hidden sidebar place have a button to show it again.
+Toasts appear at the bottom of the window for a few seconds after an action, for example "Moved 3 items to trash". Toasts of actions that can be undone have an Undo button. Toasts of a hidden sidebar place have a button to show it again.
 
 ## Main menu
 

@@ -1,7 +1,5 @@
 ## List and grid
 
-Ski shows a folder as a list or a grid.
-
 | View | Shows | Switch to it |
 | --- | --- | --- |
 | List | One row per item, with columns | `Ctrl+1`, or the view button |

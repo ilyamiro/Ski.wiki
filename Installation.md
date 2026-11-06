@@ -1,4 +1,4 @@
-Ski runs on x86_64 Linux and, when compiled from source, on other architectures. There are six ways to install it. Pick one.
+Ski runs on x86_64 Linux and, when compiled from source, on other architectures.
 
 | Method | Needs | Updates |
 | --- | --- | --- |
